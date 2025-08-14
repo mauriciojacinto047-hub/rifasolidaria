@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa Solidária</title>
+
+  <!-- Metatags Open Graph para prévia no WhatsApp -->
+  <meta property="og:title" content="Rifa Solidária – Bike Aro 29 + Perfume Árabe Asad">
+  <meta property="og:description" content="Participe da rifa: concorra a uma bike aro 29 + perfume Asad. Valor R$ 100.">
+  <meta property="og:image" content="https://i.postimg.cc/DzQtsZX8/Imagem-do-Whats-App-de-2025-08-13-s-20-18-27-1d3be412.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://seudominio.com/rifa.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    :root {
+      --primary: #d6336c;
+      --primary-2: #ff6f91;
+      --bg: #fff5f5;
+      --btn: #4CAF50;
+      --btn-hover: #45a049;
+      --sold: #e53935;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; text-align: center; background: var(--bg); margin: 0; }
+    header { background: linear-gradient(90deg, var(--primary), var(--primary-2)); color: #fff; padding: 16px; }
+    h1 { margin: 0; font-size: 2rem; }
+    .container { max-width: 900px; margin: auto; padding: 20px; }
+    .prize-image { width: 100%; max-width: 520px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.12); margin-bottom: 18px; }
+    .description { font-size: 16px; margin: 12px 0; color: #333; line-height: 1.55; }
+    .pix-box { background: #fff; border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); display: inline-block; margin-top: 8px; font-size: 1.05rem; }
+    .legend { font-size: 14px; color: #555; margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 10px; margin-top: 18px; }
+    button.num { padding: 10px; font-size: 14px; border: none; border-radius: 10px; cursor: pointer; background: var(--btn); color: #fff; transition: transform .15s ease, filter .15s ease; font-weight: 700; }
+    button.num:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.05); }
+    button.num:disabled { background: var(--sold); color: #fff; cursor: not-allowed; }
+    .status { margin-top: 8px; font-size: 14px; color: #666; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎁 Rifa Solidária 🎁</h1>
+</header>
+
+<div class="container">
+  <!-- Foto da bike via link direto -->
+  <img src="https://i.postimg.cc/DzQtsZX8/Imagem-do-Whats-App-de-2025-08-13-s-20-18-27-1d3be412.jpg" alt="Prêmio - Bike Aro 29" class="prize-image">
+
+  <p class="description"><strong>Prêmio:</strong> Bike aro 29 + perfume árabe Asad</p>
+  <p class="description">Recentemente, meu carro foi roubado e isso me deixou em uma situação muito difícil. Estou realizando esta rifa para conseguir recursos e recomeçar. Cada número comprado é uma grande ajuda nessa jornada!</p>
+  <p class="description"><strong>Valor:</strong> R$ 100</p>
+
+  <div class="pix-box"><strong>💳 Pix:</strong> (61) 9 9656‑8814</div>
+
+  <p class="description">Escolha seu número abaixo:</p>
+  <div class="grid" id="numbersGrid"></div>
+  <div class="status" id="statusInfo">Carregando números reservados…</div>
+  <div class="legend">Vermelho = reservado | Verde = disponível</div>
+</div>
+
+<script>
+  const grid = document.getElementById("numbersGrid");
+  const statusInfo = document.getElementById("statusInfo");
+  const whatsappNumber = "5561996568814";
+  const sheetCSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ81Gh3OaYy-LG6rxrrLT9rXs6VCAcgUF5BjDV8mSQMJ5XIBIjaKyGggPL8pjI0EmWbQkg5M3sFWbtb/pub?output=csv";
+
+  // Função auxiliar para obter lista de vendidos a partir do CSV
+  async function getVendidosFromCSV(url) {
+    // Evita cache colocando timestamp
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const text = await res.text();
+    // Normaliza quebras de linha
+    const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(Boolean);
+    // Remove cabeçalho se for "numero" (case-insensitive)
+    const startIdx = lines.length && /^\s*numero\s*$/i.test(lines[0]) ? 1 : 0;
+    const vendidos = [];
+    for (let i = startIdx; i < lines.length; i++) {
+      // Remove aspas e espaços
+      const raw = lines[i].replace(/"/g, '').trim();
+      if (!raw) continue;
+      const n = parseInt(raw, 10);
+      if (!Number.isNaN(n)) vendidos.push(n);
+    }
+    return vendidos;
+  }
+
+  function render(numerosVendidos) {
+    grid.innerHTML = '';
+    for (let i = 1; i <= 100; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'num';
+      btn.textContent = i;
+      if (numerosVendidos.includes(i)) btn.disabled = true;
+      btn.addEventListener('click', () => {
+        btn.disabled = true;
+        const msg = encodeURIComponent(`Olá! Quero reservar o número {i} da rifa.`);
+        window.open(`https://wa.me/{whatsappNumber}?text=${msg}`, '_blank');
+      });
+      grid.appendChild(btn);
+    }
+    statusInfo.textContent = numerosVendidos.length 
+      ? `Reservados: ${numerosVendidos.sort((a,b)=>a-b).join(', ')}`
+      : 'Nenhum número reservado ainda.';
+  }
+
+  // Carrega vendidos da planilha e renderiza
+  getVendidosFromCSV(sheetCSV)
+    .then(vendidos => render(vendidos))
+    .catch(err => {
+      console.error('Erro ao carregar CSV:', err);
+      statusInfo.textContent = 'Não foi possível carregar os números reservados.';
+      render([]);
+    });
+</script>
+
+</body>
+</html>
